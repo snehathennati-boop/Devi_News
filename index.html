@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longevity & Hormonal Health Archive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fbfaf9; /* Soft warm white */
+            --sidebar-bg: #f4f1ed; /* Artistic muted tone */
+            --accent-color: #d6ccc2; /* Soft feminine neutral */
+            --text-main: #333333; /* Clinical grey/black */
+            --text-muted: #7a7a7a;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar: Newsletter List */
+        .sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+
+        .site-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 0 1rem;
+        }
+
+        .archive-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .archive-item {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--accent-color);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .archive-item:hover, .archive-item.active {
+            background-color: #ebe5df;
+        }
+
+        .item-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .item-title {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Main Content: Reading Area */
+        .main-content {
+            flex: 1;
+            padding: 3rem 5rem;
+            overflow-y: auto;
+            background-color: var(--bg-color);
+        }
+
+        .article-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .article-date {
+            font-family: var(--font-body);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .article-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            margin: 0.5rem 0 2rem 0;
+            line-height: 1.2;
+            font-weight: 400;
+        }
+
+        .article-body {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        .article-body h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            margin-top: 2.5rem;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .article-body a {
+            color: #8c7a6b;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .article-body a:hover {
+            border-color: #8c7a6b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: 250px; border-right: none; border-bottom: 1px solid var(--accent-color); }
+            .main-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="site-title">The Daily Protocol</div>
+        <ul class="archive-list" id="newsletter-list">
+            <!-- JavaScript will populate the list here -->
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="article-container" id="article-view">
+            <!-- JavaScript will display the selected newsletter here -->
+        </div>
+    </main>
+
+    <script>
+        // Your database of newsletters
+        const newsletters = [
+            {
+                id: 1,
+                date: "May 22, 2026",
+                title: "Ovarian Aging and New Biomarkers",
+                content: `
+                    <h3>Research Update</h3>
+                    <p>A new study highlights specific inflammatory markers that accelerate ovarian aging, providing a potential new target for longevity therapeutics. <a href="#" target="_blank">[Read the Study]</a></p>
+                    
+                    <h3>Wearables</h3>
+                    <p>The latest update to continuous temperature monitoring rings shows a 94% accuracy rate in detecting ovulation shifts compared to traditional clinical basal body temperature tracking.</p>
+                `
+            },
+            {
+                id: 2,
+                date: "May 21, 2026",
+                title: "AI in Hormone Replacement Therapy",
+                content: `
+                    <h3>AI Developments</h3>
+                    <p>A new machine learning model was just released that predicts patient responses to various HRT dosages based on their baseline metabolic panel. Early clinical trials show a reduction in adverse side effects during the first 3 months of treatment. <a href="#" target="_blank">[Review the Model]</a></p>
+                `
+            }
+        ];
+
+        const listContainer = document.getElementById('newsletter-list');
+        const articleView = document.getElementById('article-view');
+
+        function loadNewsletter(id) {
+            const article = newsletters.find(n => n.id === id);
+            
+            // Update active state in sidebar
+            document.querySelectorAll('.archive-item').forEach(item => {
+                item.classList.remove('active');
+                if(parseInt(item.dataset.id) === id) item.classList.add('active');
+            });
+
+            // Render content
+            articleView.innerHTML = \`
+                <div class="article-date">\${article.date}</div>
+                <h1 class="article-title">\${article.title}</h1>
+                <div class="article-body">\${article.content}</div>
+            \`;
+        }
+
+        // Initialize sidebar list
+        newsletters.forEach((item, index) => {
+            const li = document.createElement('li');
+            li.className = 'archive-item';
+            li.dataset.id = item.id;
+            li.innerHTML = \`
+                <div class="item-date">\${item.date}</div>
+                <div class="item-title">\${item.title}</div>
+            \`;
+            li.addEventListener('click', () => loadNewsletter(item.id));
+            listContainer.appendChild(li);
+        });
+
+        // Load the most recent one by default
+        loadNewsletter(newsletters[0].id);
+    </script>
+</body>
+</html>
